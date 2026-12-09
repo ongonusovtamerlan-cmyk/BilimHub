@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — BilimHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a8a;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .profile {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 5px 25px #00000008;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #1e3a8a;
+        }
+
+        .role {
+            display: inline-block;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .info {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 12px;
+            line-height: 2;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #1e293b;
+            box-shadow: 0 5px 20px #00000008;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            background: #eff6ff;
+        }
+
+        .card h2 {
+            color: #2563eb;
+            font-size: 22px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="/" class="logo">BilimHub</a>
+
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/lectures">Лекции</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="profile">
+
+            <div class="avatar">$avatar</div>
+
+            <h1>Добро пожаловать, $username!</h1>
+
+            <span class="role">$role</span>
+
+            <div class="info">
+                <strong>Информация об аккаунте</strong>
+
+                <div>Имя пользователя: $username</div>
+                <div>Электронная почта: $email</div>
+                <div>Роль: $role</div>
+                <div>Дата регистрации: $created_at</div>
+            </div>
+
+            <form action="/logout" method="post">
+                <button type="submit">Выйти из аккаунта</button>
+            </form>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="/lectures" class="card">
+                <h2>Библиотека лекций</h2>
+                <p>Просмотр учебных материалов</p>
+            </a>
+
+            $teacher_card
+
+            <a href="/" class="card">
+                <h2>Главная страница</h2>
+                <p>Вернуться на главную</p>
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        BilimHub — образовательная платформа
+    </footer>
+
+</body>
+</html>

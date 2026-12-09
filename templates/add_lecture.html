@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление лекции — BilimHub</title>
+    <style>
+        body {
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        label {
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Добавление лекции</h1>
+
+        <form action="/add_lecture"
+              method="post"
+              enctype="multipart/form-data">
+
+            <select name="subject_id" required>
+                <option value="4">Python</option>
+                <option value="8">Базы данных</option>
+            </select>
+
+            <input type="text"
+                   name="title"
+                   placeholder="Название лекции"
+                   required>
+
+            <textarea name="content"
+                      placeholder="Текст лекции (необязательно при загрузке PDF)">
+            </textarea>
+
+            <label>Прикрепить PDF-файл (до 10 МБ)</label>
+
+            <input type="file"
+                   name="file"
+                   accept=".pdf,application/pdf">
+
+            <button type="submit">Опубликовать</button>
+
+        </form>
+
+        <a href="/lectures">Назад к лекциям</a>
+
+    </div>
+
+</body>
+</html>

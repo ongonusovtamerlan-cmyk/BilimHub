@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-помощник — BilimHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a8a;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            font-size: 36px;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .status {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px #00000008;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #1e3a8a;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: 2px solid #93c5fd;
+        }
+
+        button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3a8a;
+        }
+
+        .answer {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.9;
+        }
+
+        .sources a {
+            display: block;
+            background: #eff6ff;
+            padding: 15px;
+            color: #2563eb;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .notice {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="/" class="logo">BilimHub</a>
+
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/lectures">Лекции</a>
+            <a href="/ai">AI-помощник</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+
+            <span class="status">
+                Локальная модель Qwen 2.5
+            </span>
+
+            <h1>AI-помощник</h1>
+
+            <p class="description">
+                Задавайте вопросы по лекциям,
+                разбирайте сложные темы
+                и изучайте учебные материалы.
+            </p>
+
+        </section>
+
+        <section class="card">
+
+            <form method="post" action="/ai">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="$csrf_token">
+
+                <label for="question">
+                    Ваш вопрос
+                </label>
+
+                <textarea id="question"
+                          name="question"
+                          maxlength="1000"
+                          placeholder="Например: что такое FastAPI?"
+                          required>$question</textarea>
+
+                <button type="submit">
+                    Получить ответ
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Ответ AI-помощника</h2>
+
+            <div class="answer">$answer</div>
+
+            <div class="sources">
+                $sources
+            </div>
+
+        </section>
+
+        <p class="notice">
+            AI-помощник может ошибаться.
+            Проверяйте ответы по оригинальным лекциям.
+        </p>
+
+    </main>
+
+    <footer>
+        BilimHub — образовательная платформа
+    </footer>
+
+</body>
+</html>
