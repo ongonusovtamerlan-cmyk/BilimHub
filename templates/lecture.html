@@ -1,37 +1,16 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>$title — BilimHub</title>
-    <link rel="stylesheet" href="/static/shared.css">
-</head>
-<body>
-    <header>
-        <a href="/" class="logo">BilimHub</a>
-        <nav>
-            <a href="/">Главная</a>
-            <a href="/lectures">Лекции</a>
-            <a href="/ai">AI-помощник</a>
-            <a href="/profile">Профиль</a>
-        </nav>
-    </header>
-    <main>
-        <section class="lecture-header">
-            <span class="subject">$subject</span>
-            <h1>$title</h1>
-            <p>Преподаватель: $author</p>
-            <div class="buttons">
-                $buttons
-                <a href="/lectures" class="button secondary">Назад</a>
-            </div>
-            <div class="teacher-actions">$teacher_actions</div>
-        </section>
-        <section class="viewer">
-            <h2>$viewer_title</h2>
-            $viewer
-        </section>
-    </main>
-    <footer>BilimHub — образовательная платформа</footer>
-</body>
-</html>
+<main>
+    <section class="lecture-header">
+        <span class="subject">$subject</span>
+        <h1>$title</h1>
+        <p>Преподаватель: $author</p>
+        <div class="buttons">
+            $buttons
+            <a href="/lectures" class="button secondary">Назад</a>
+        </div>
+        <div class="teacher-actions">$teacher_actions</div>
+    </section>
+    <section class="viewer">
+        <h2>$viewer_title</h2>
+        $viewer
+    </section>
+</main>

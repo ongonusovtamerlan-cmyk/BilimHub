@@ -1,49 +1,28 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Личный кабинет — BilimHub</title>
-    <link rel="stylesheet" href="/static/shared.css">
-</head>
-<body>
-    <header>
-        <a href="/" class="logo">BilimHub</a>
-        <nav>
-            <a href="/">Главная</a>
-            <a href="/lectures">Лекции</a>
-            <a href="/ai">AI-помощник</a>
-            <a href="/profile">Профиль</a>
-        </nav>
-    </header>
-    <main>
-        <section class="profile">
-            <div class="avatar">$avatar</div>
-            <h1>Добро пожаловать, $username!</h1>
-            <span class="role">$role</span>
-            <div class="info">
-                <p>Имя пользователя: $username</p>
-                <p>Электронная почта: $email</p>
-                <p>Роль: $role</p>
-                <p>Дата регистрации: $created_at</p>
-            </div>
-            <form action="/logout" method="post">
-                <button class="danger">Выйти из аккаунта</button>
-            </form>
-        </section>
-        <div class="actions">
-            <a href="/lectures" class="card">
-                <h2>Библиотека лекций</h2>
-            </a>
-            <a href="/ai" class="card">
-                <h2>AI-помощник</h2>
-            </a>
-            $teacher_card
-            <a href="/" class="card">
-                <h2>Главная страница</h2>
-            </a>
+<main>
+    <section class="profile">
+        <div class="avatar">$avatar</div>
+        <h1>Добро пожаловать, $username!</h1>
+        <span class="role">$role</span>
+        <div class="info">
+            <p>Имя пользователя: $username</p>
+            <p>Электронная почта: $email</p>
+            <p>Роль: $role</p>
+            <p>Дата регистрации: $created_at</p>
         </div>
-    </main>
-    <footer>BilimHub — образовательная платформа</footer>
-</body>
-</html>
+        <form action="/logout" method="post">
+            <button class="danger">Выйти из аккаунта</button>
+        </form>
+    </section>
+    <div class="actions">
+        <a href="/lectures" class="card">
+            <h2>Библиотека лекций</h2>
+        </a>
+        <a href="/ai" class="card">
+            <h2>AI-помощник</h2>
+        </a>
+        $teacher_card
+        <a href="/" class="card">
+            <h2>Главная страница</h2>
+        </a>
+    </div>
+</main>

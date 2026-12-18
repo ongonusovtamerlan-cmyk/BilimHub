@@ -1,4 +1,4 @@
-* {
+﻿* {
     box-sizing: border-box;
 }
 
@@ -50,12 +50,12 @@ h1, h2, h3 {
     overflow-wrap: anywhere;
 }
 
-.home main {
+.home main, .auth-container, footer {
     text-align: center;
 }
 
-.card, .home-card, .lecture-card,
-.history-card, .profile, .viewer, .lecture-header {
+.card, .home-card, .lecture-card, .history-card,
+.profile, .viewer, .lecture-header, .auth-container {
     display: block;
     background: white;
     padding: 25px;
@@ -149,6 +149,11 @@ button:hover, .button:hover {
     overflow-wrap: anywhere;
 }
 
+.sources a, .auth-container a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
 .answer, #content, .history-card p {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -166,18 +171,33 @@ iframe {
     margin: 40px auto;
 }
 
-.form-page form {
+.auth-container {
+    max-width: 400px;
+    width: calc(100% - 30px);
+    margin: 80px auto;
+    padding: 35px;
+}
+
+.auth-container a {
+    display: block;
+    margin-top: 20px;
+}
+
+.form-page form, .auth-container form {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-.description, .notice, .date, .coming-soon, footer {
+.auth-container input {
+    width: 100%;
+}
+
+.description, .notice, .date, .coming-soon, footer, .auth-container p {
     color: #64748b;
 }
 
 footer {
-    text-align: center;
     padding: 25px;
 }
 

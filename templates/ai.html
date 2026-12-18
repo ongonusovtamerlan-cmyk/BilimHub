@@ -1,181 +1,20 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI-помощник — BilimHub</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
-
-        header {
-            background: #1e3a8a;
-            padding: 22px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 25px;
-        }
-
-        main {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        h1, h2 {
-            color: #1e3a8a;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 16px;
-            margin-bottom: 25px;
-        }
-
-        textarea {
-            width: 100%;
-            min-height: 130px;
-            padding: 15px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 16px;
-            margin: 15px 0;
-            resize: vertical;
-        }
-
-        button, .button {
-            display: inline-block;
-            background: #2563eb;
-            color: white;
-            padding: 14px 22px;
-            border: none;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover, .button:hover {
-            background: #1d4ed8;
-        }
-
-        .answer {
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            line-height: 1.8;
-        }
-
-        .sources a {
-            display: block;
-            background: #eff6ff;
-            color: #2563eb;
-            padding: 15px;
-            margin-top: 10px;
-            border-radius: 8px;
-            text-decoration: none;
-        }
-
-        .model {
-            color: #2563eb;
-            background: #dbeafe;
-            padding: 8px 14px;
-            border-radius: 20px;
-        }
-
-        .notice {
-            color: #64748b;
-            font-size: 14px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <a href="/" class="logo">BilimHub</a>
-
-        <nav>
-            <a href="/">Главная</a>
-            <a href="/lectures">Лекции</a>
-            <a href="/ai">AI-помощник</a>
-            <a href="/profile">Профиль</a>
-        </nav>
-    </header>
-
-    <main>
-
-        <span class="model">Локальная модель Qwen 2.5</span>
-
-        <h1>AI-помощник</h1>
-
-        <p>Задавайте вопросы по учебным материалам.</p>
-
-        <a class="button" href="/ai/history">
-            История вопросов
-        </a>
-
-        <br><br>
-
-        <section class="card">
-
-            <form method="post" action="/ai">
-
-                <input type="hidden" name="csrf_token" value="$csrf_token">
-
-                <strong>Ваш вопрос</strong>
-
-                <textarea name="question" maxlength="1000" required>$question</textarea>
-
-                <button type="submit">Получить ответ</button>
-
-            </form>
-
-        </section>
-
-        <section class="card">
-
-            <h2>Ответ AI-помощника</h2>
-
-            <div class="answer">$answer</div>
-
-            <div class="sources">$sources</div>
-
-        </section>
-
-        <p class="notice">
-            Искусственный интеллект может ошибаться.
-            Проверяйте ответы по учебным материалам.
-        </p>
-
-    </main>
-
-</body>
-</html>
+<main>
+    <span class="model">Локальная модель Qwen 2.5</span>
+    <h1>AI-помощник</h1>
+    <p>Задавайте вопросы по учебным материалам.</p>
+    <p><a class="button" href="/ai/history">История вопросов</a></p>
+    <section class="card">
+        <form method="post" action="/ai">
+            <input type="hidden" name="csrf_token" value="$csrf_token">
+            <label for="question">Ваш вопрос</label>
+            <textarea id="question" name="question" maxlength="1000" required>$question</textarea>
+            <button type="submit">Получить ответ</button>
+        </form>
+    </section>
+    <section class="card">
+        <h2>Ответ AI-помощника</h2>
+        <div class="answer">$answer</div>
+        <div class="sources">$sources</div>
+    </section>
+    <p class="notice">ИИ может ошибаться. Проверяйте ответы по учебным материалам.</p>
+</main>

@@ -1,7 +1,7 @@
-from html import escape
+﻿from html import escape
 from fastapi import APIRouter, Request, Form, UploadFile, File
 from fastapi.responses import FileResponse, RedirectResponse
-from config import TEMPLATES_DIR
+
 from services import lecture_service
 from services.auth_service import get_role
 from utils.rendering import render_page
@@ -53,7 +53,7 @@ def add_lecture_page(request: Request):
     if "user_id" not in request.session:
         return RedirectResponse("/login")
     lecture_service.ensure_teacher(require_login(request))
-    return FileResponse(TEMPLATES_DIR / "add_lecture.html")
+    return render_page("add_lecture.html")
 
 
 @router.post("/add_lecture")

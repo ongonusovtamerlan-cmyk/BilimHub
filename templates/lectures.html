@@ -1,37 +1,16 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Библиотека лекций</title>
-    <link rel="stylesheet" href="/static/shared.css">
-</head>
-<body>
-    <header>
-        <a href="/" class="logo">BilimHub</a>
-        <nav>
-            <a href="/">Главная</a>
-            <a href="/lectures">Лекции</a>
-            <a href="/ai">AI-помощник</a>
-            <a href="/profile">Профиль</a>
-        </nav>
-    </header>
-    <main class="library">
-        <h1>Библиотека лекций</h1>
-        <p>Изучайте учебные материалы по своим предметам.</p>
-        <form class="filters" method="get" action="/lectures">
-            <input type="search" name="search" value="$search" placeholder="Название лекции">
-            <select name="subject_id">
-                <option value="" $all_selected>Все предметы</option>
-                <option value="4" $python_selected>Python</option>
-                <option value="8" $database_selected>Базы данных</option>
-            </select>
-            <button type="submit">Найти</button>
-            <a href="/lectures" class="button reset">Сбросить</a>
-        </form>
-        <div class="lecture-actions">$add_button</div>
-        <section class="lectures-grid">$cards</section>
-    </main>
-    <footer>BilimHub — образовательная платформа</footer>
-</body>
-</html>
+<main class="library">
+    <h1>Библиотека лекций</h1>
+    <p>Изучайте учебные материалы по своим предметам.</p>
+    <form class="filters" method="get" action="/lectures">
+        <input type="search" name="search" value="$search" placeholder="Название лекции">
+        <select name="subject_id">
+            <option value="" $all_selected>Все предметы</option>
+            <option value="4" $python_selected>Python</option>
+            <option value="8" $database_selected>Базы данных</option>
+        </select>
+        <button type="submit">Найти</button>
+        <a href="/lectures" class="button reset">Сбросить</a>
+    </form>
+    <div class="lecture-actions">$add_button</div>
+    <section class="lectures-grid">$cards</section>
+</main>

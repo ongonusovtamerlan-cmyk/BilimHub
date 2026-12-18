@@ -1,32 +1,23 @@
 ﻿from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import PlainTextResponse
 from starlette.middleware.sessions import SessionMiddleware
-from config import SECRET_KEY, STATIC_DIR, TEMPLATES_DIR
+from config import SECRET_KEY, STATIC_DIR
 from database import get_connection
 from routers import auth, profile, lectures, ai, groups, chat
+from utils.rendering import render_page
 
 app = FastAPI(title="BilimHub")
-
-app.add_middleware(
-    SessionMiddleware,
-    secret_key=SECRET_KEY,
-    same_site="lax"
-)
-
+app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, same_site="lax")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
-app.include_router(auth.router)
-app.include_router(profile.router)
-app.include_router(lectures.router)
-app.include_router(ai.router)
-app.include_router(groups.router)
-app.include_router(chat.router)
+for module in (auth, profile, lectures, ai, groups, chat):
+    app.include_router(module.router)
 
 
 @app.get("/")
 def index():
-    return FileResponse(TEMPLATES_DIR / "index.html")
+    return render_page("index.html")
 
 
 @app.get("/check_db")
@@ -37,6 +28,5 @@ def check_db():
         return PlainTextResponse("PostgreSQL успешно подключён!")
     except Exception:
         return PlainTextResponse(
-            "Ошибка подключения к PostgreSQL",
-            status_code=503
+            "Ошибка подключения к PostgreSQL", status_code=503
         )

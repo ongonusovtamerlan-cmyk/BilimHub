@@ -1,29 +1,18 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Добавление лекции — BilimHub</title>
-    <link rel="stylesheet" href="/static/shared.css">
-</head>
-<body>
-    <main class="form-page">
-        <section class="card">
-            <h1>Добавление лекции</h1>
-            <form action="/add_lecture" method="post" enctype="multipart/form-data">
-                <label>Предмет</label>
-                <select name="subject_id" required>
-                    <option value="4">Python</option>
-                    <option value="8">Базы данных</option>
-                </select>
-                <input name="title" placeholder="Название лекции" maxlength="200" required>
-                <textarea name="content" placeholder="Текст лекции"></textarea>
-                <label>PDF-файл (до 10 МБ)</label>
-                <input type="file" name="file" accept=".pdf,application/pdf">
-                <button type="submit">Опубликовать</button>
-                <a href="/lectures" class="button secondary">Назад</a>
-            </form>
-        </section>
-    </main>
-</body>
-</html>
+<main class="form-page">
+    <section class="card">
+        <h1>Добавление лекции</h1>
+        <form action="/add_lecture" method="post" enctype="multipart/form-data">
+            <label>Предмет</label>
+            <select name="subject_id" required>
+                <option value="4">Python</option>
+                <option value="8">Базы данных</option>
+            </select>
+            <input name="title" placeholder="Название лекции" maxlength="200" required>
+            <textarea name="content" placeholder="Текст лекции"></textarea>
+            <label>PDF-файл (до 10 МБ)</label>
+            <input type="file" name="file" accept=".pdf,application/pdf">
+            <button type="submit">Опубликовать</button>
+            <a href="/lectures" class="button secondary">Назад</a>
+        </form>
+    </section>
+</main>
