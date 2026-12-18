@@ -1,0 +1,193 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #1e3a8a;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a:hover {
+    color: #bfdbfe;
+}
+
+main, .container, .library {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    color: #1e3a8a;
+    overflow-wrap: anywhere;
+}
+
+.home main {
+    text-align: center;
+}
+
+.card, .home-card, .lecture-card,
+.history-card, .profile, .viewer, .lecture-header {
+    display: block;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: #1e293b;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.home-card:hover, a.card:hover {
+    background: #eff6ff;
+}
+
+.actions, .lectures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+}
+
+.filters, .buttons, .teacher-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+input, select, textarea {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    max-width: 100%;
+}
+
+textarea {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+}
+
+button, .button, .lecture-card a {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover, .button:hover {
+    background: #1e40af;
+}
+
+.secondary, .reset {
+    background: #64748b;
+}
+
+.danger {
+    background: #dc2626;
+}
+
+.subject, .role, .model {
+    display: inline-block;
+    background: #dbeafe;
+    color: #2563eb;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+    font-size: 32px;
+}
+
+.info, .sources a {
+    display: block;
+    padding: 15px;
+    background: #eff6ff;
+    border-radius: 8px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.answer, #content, .history-card p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+iframe {
+    width: 100%;
+    height: 850px;
+    border: none;
+}
+
+.form-page {
+    max-width: 650px;
+    margin: 40px auto;
+}
+
+.form-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.description, .notice, .date, .coming-soon, footer {
+    color: #64748b;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+}
