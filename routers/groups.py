@@ -70,7 +70,7 @@ def groups_page(request: Request):
                 <span class="role">
                     {"Создатель" if owner_id == user_id else "Участник"}
                 </span>
-                {actions}
+                <p><a href="/groups/{group_id}/chat" class="button">Открыть чат</a></p>{actions}
             </article>
         """
 
@@ -147,3 +147,4 @@ def approve(request: Request, group_id: int, invitation_id: int,
     check_csrf(request, csrf_token)
     service.accept_request(user_id, group_id, invitation_id)
     return RedirectResponse("/groups", status_code=303)
+

@@ -1,10 +1,10 @@
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, PlainTextResponse
 from starlette.middleware.sessions import SessionMiddleware
 from config import SECRET_KEY, STATIC_DIR, TEMPLATES_DIR
 from database import get_connection
-from routers import auth, profile, lectures, ai, groups
+from routers import auth, profile, lectures, ai, groups, chat
 
 app = FastAPI(title="BilimHub")
 
@@ -21,6 +21,7 @@ app.include_router(profile.router)
 app.include_router(lectures.router)
 app.include_router(ai.router)
 app.include_router(groups.router)
+app.include_router(chat.router)
 
 
 @app.get("/")
@@ -36,5 +37,6 @@ def check_db():
         return PlainTextResponse("PostgreSQL успешно подключён!")
     except Exception:
         return PlainTextResponse(
-            "Ошибка подключения к PostgreSQL", status_code=503
+            "Ошибка подключения к PostgreSQL",
+            status_code=503
         )

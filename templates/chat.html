@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Групповой чат — BilimHub</title>
+    <link rel="stylesheet" href="/static/shared.css">
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">BilimHub</a>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/groups">Группы</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Чат группы $name</h1>
+        <div class="buttons">
+            <a href="/groups" class="button secondary">Назад</a>
+            <a href="/groups/$group_id/chat" class="button">Обновить чат</a>
+        </div>
+        <section class="card">$messages</section>
+        <section class="card">
+            <form method="post" action="/groups/$group_id/chat">
+                <input type="hidden" name="csrf_token" value="$csrf_token">
+                <textarea name="content" placeholder="Введите сообщение"
+                          maxlength="2000" required></textarea>
+                <button>Отправить</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
