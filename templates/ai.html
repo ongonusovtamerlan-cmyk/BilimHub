@@ -27,11 +27,14 @@
             gap: 20px;
         }
 
-        .logo {
+        header a {
             color: white;
-            font-size: 30px;
-            font-weight: bold;
             text-decoration: none;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
         }
 
         nav {
@@ -40,129 +43,76 @@
             gap: 25px;
         }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .container {
+        main {
             max-width: 1000px;
             margin: 40px auto;
-            padding: 0 20px;
+            padding: 20px;
         }
 
-        .intro {
-            margin-bottom: 30px;
-        }
-
-        h1 {
+        h1, h2 {
             color: #1e3a8a;
-            font-size: 36px;
-        }
-
-        .description {
-            color: #64748b;
-            line-height: 1.7;
-        }
-
-        .status {
-            display: inline-block;
-            background: #dbeafe;
-            color: #1e40af;
-            padding: 9px 15px;
-            border-radius: 20px;
-            font-size: 14px;
         }
 
         .card {
             background: white;
             padding: 30px;
-            border-radius: 18px;
+            border-radius: 16px;
             margin-bottom: 25px;
-            box-shadow: 0 5px 20px #00000008;
-        }
-
-        h2 {
-            margin-top: 0;
-            color: #1e3a8a;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 15px;
         }
 
         textarea {
             width: 100%;
             min-height: 130px;
-            padding: 18px;
+            padding: 15px;
             border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            font-family: Arial, sans-serif;
+            border-radius: 10px;
             font-size: 16px;
+            margin: 15px 0;
             resize: vertical;
         }
 
-        textarea:focus {
-            outline: 2px solid #93c5fd;
-        }
-
-        button {
-            border: none;
+        button, .button {
+            display: inline-block;
             background: #2563eb;
             color: white;
-            padding: 15px 25px;
+            padding: 14px 22px;
+            border: none;
             border-radius: 10px;
-            margin-top: 15px;
+            text-decoration: none;
             font-size: 16px;
             cursor: pointer;
         }
 
-        button:hover {
-            background: #1e3a8a;
+        button:hover, .button:hover {
+            background: #1d4ed8;
         }
 
         .answer {
             white-space: pre-wrap;
             overflow-wrap: anywhere;
-            line-height: 1.9;
+            line-height: 1.8;
         }
 
         .sources a {
             display: block;
             background: #eff6ff;
-            padding: 15px;
             color: #2563eb;
-            border-radius: 10px;
-            text-decoration: none;
+            padding: 15px;
             margin-top: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .model {
+            color: #2563eb;
+            background: #dbeafe;
+            padding: 8px 14px;
+            border-radius: 20px;
         }
 
         .notice {
             color: #64748b;
             font-size: 14px;
-            line-height: 1.6;
-        }
-
-        footer {
-            text-align: center;
-            color: #64748b;
-            padding: 30px;
-        }
-
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 28px;
-            }
-
-            .card {
-                padding: 20px;
-            }
-
-            button {
-                width: 100%;
-            }
         }
     </style>
 </head>
@@ -180,45 +130,31 @@
         </nav>
     </header>
 
-    <main class="container">
+    <main>
 
-        <section class="intro">
+        <span class="model">Локальная модель Qwen 2.5</span>
 
-            <span class="status">
-                Локальная модель Qwen 2.5
-            </span>
+        <h1>AI-помощник</h1>
 
-            <h1>AI-помощник</h1>
+        <p>Задавайте вопросы по учебным материалам.</p>
 
-            <p class="description">
-                Задавайте вопросы по лекциям,
-                разбирайте сложные темы
-                и изучайте учебные материалы.
-            </p>
+        <a class="button" href="/ai/history">
+            История вопросов
+        </a>
 
-        </section>
+        <br><br>
 
         <section class="card">
 
             <form method="post" action="/ai">
 
-                <input type="hidden"
-                       name="csrf_token"
-                       value="$csrf_token">
+                <input type="hidden" name="csrf_token" value="$csrf_token">
 
-                <label for="question">
-                    Ваш вопрос
-                </label>
+                <strong>Ваш вопрос</strong>
 
-                <textarea id="question"
-                          name="question"
-                          maxlength="1000"
-                          placeholder="Например: что такое FastAPI?"
-                          required>$question</textarea>
+                <textarea name="question" maxlength="1000" required>$question</textarea>
 
-                <button type="submit">
-                    Получить ответ
-                </button>
+                <button type="submit">Получить ответ</button>
 
             </form>
 
@@ -230,22 +166,16 @@
 
             <div class="answer">$answer</div>
 
-            <div class="sources">
-                $sources
-            </div>
+            <div class="sources">$sources</div>
 
         </section>
 
         <p class="notice">
-            AI-помощник может ошибаться.
-            Проверяйте ответы по оригинальным лекциям.
+            Искусственный интеллект может ошибаться.
+            Проверяйте ответы по учебным материалам.
         </p>
 
     </main>
-
-    <footer>
-        BilimHub — образовательная платформа
-    </footer>
 
 </body>
 </html>
