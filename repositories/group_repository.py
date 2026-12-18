@@ -54,3 +54,43 @@ def get_invitation(cursor, token):
         WHERE token = %s AND expires_at > CURRENT_TIMESTAMP
     """, (token,))
     return cursor.fetchone()
+
+
+def request_membership(cursor, token, user_id):
+    cursor.execute("""
+        UPDATE invitations SET status = 'requested'
+        WHERE token = %s AND invited_user_id = %s
+        AND status = 'pending'
+        AND expires_at > CURRENT_TIMESTAMP
+        RETURNING group_id
+    """, (token, user_id))
+    return cursor.fetchone()
+
+
+def get_requests(cursor, group_id):
+    cursor.execute("""
+        SELECT i.id, u.username
+        FROM invitations i
+        JOIN users u ON i.invited_user_id = u.id
+        WHERE i.group_id = %s AND i.status = 'requested'
+        ORDER BY i.id
+    """, (group_id,))
+    return cursor.fetchall()
+
+
+def approve_request(cursor, group_id, invitation_id):
+    cursor.execute("""
+        UPDATE invitations SET status = 'accepted'
+        WHERE id = %s AND group_id = %s
+        AND status = 'requested'
+        RETURNING invited_user_id
+    """, (invitation_id, group_id))
+    return cursor.fetchone()
+
+
+def add_member(cursor, group_id, user_id):
+    cursor.execute("""
+        INSERT INTO group_members (group_id, user_id, joined_at)
+        VALUES (%s, %s, CURRENT_TIMESTAMP)
+        ON CONFLICT (group_id, user_id) DO NOTHING
+    """, (group_id, user_id))
