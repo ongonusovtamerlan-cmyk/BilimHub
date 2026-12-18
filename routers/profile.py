@@ -1,9 +1,9 @@
-from html import escape
+﻿from html import escape
 from fastapi import APIRouter, Request, HTTPException
 from fastapi.responses import RedirectResponse
 from services.auth_service import get_profile
 from utils.rendering import render_page
-from utils.security import require_login
+from utils.security import require_login, get_csrf
 
 router = APIRouter()
 
@@ -14,60 +14,42 @@ def profile(request: Request):
         return RedirectResponse("/login")
 
     try:
-        user = get_profile(request.session["user_id"])
-
+        user = get_profile(require_login(request))
     except HTTPException as error:
         if error.status_code == 404:
             request.session.clear()
             return RedirectResponse("/login")
-
         raise
 
-    username = user["username"]
-    email = user["email"]
-    role = user["role"]
-
-    created_at = (
-        user["created_at"].strftime("%d.%m.%Y")
-        if user["created_at"] else "Не указана"
-    )
-
-    request.session["username"] = username
-    request.session["role"] = role
+    username, role = user["username"], user["role"]
+    date = user["created_at"]
+    request.session.update(username=username, role=role)
 
     role_name = {
         "teacher": "Преподаватель",
         "student": "Ученик"
     }.get(role, "Пользователь")
 
-    teacher_card = ""
-
-    if role == "teacher":
-        teacher_card = """
-            <a href="/add_lecture" class="card">
-                <h2>Добавить лекцию</h2>
-                <p>Публикация учебных материалов</p>
-            </a>
-        """
+    teacher_card = """
+        <a href="/add_lecture" class="card">
+            <h2>Добавить лекцию</h2>
+            <p>Публикация учебных материалов</p>
+        </a>
+    """ if role == "teacher" else ""
 
     return render_page(
         "profile.html",
         username=escape(username),
-        email=escape(email),
+        email=escape(user["email"]),
         role=escape(role_name),
-        created_at=escape(created_at),
+        created_at=date.strftime("%d.%m.%Y") if date else "Не указана",
         avatar=escape(username[:1].upper()),
-        teacher_card=teacher_card
+        teacher_card=teacher_card,
+        csrf_token=escape(get_csrf(request))
     )
 
 
 @router.get("/api/profile")
 def profile_data(request: Request):
-    user_id = require_login(request)
-
-    user = get_profile(user_id)
-
-    return {
-        "username": user["username"],
-        "role": user["role"]
-    }
+    user = get_profile(require_login(request))
+    return {"username": user["username"], "role": user["role"]}

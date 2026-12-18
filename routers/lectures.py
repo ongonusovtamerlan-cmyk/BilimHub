@@ -1,4 +1,4 @@
-﻿from html import escape
+from html import escape
 from fastapi import APIRouter, Request, Form, UploadFile, File
 from fastapi.responses import FileResponse, RedirectResponse
 
@@ -53,13 +53,14 @@ def add_lecture_page(request: Request):
     if "user_id" not in request.session:
         return RedirectResponse("/login")
     lecture_service.ensure_teacher(require_login(request))
-    return render_page("add_lecture.html")
+    return render_page("add_lecture.html", csrf_token=escape(get_csrf(request)))
 
 
 @router.post("/add_lecture")
 def add_lecture(request: Request, subject_id: int = Form(...),
                 title: str = Form(...), content: str = Form(""),
-                file: UploadFile | None = File(None)):
+                file: UploadFile | None = File(None), csrf_token: str = Form(...)):
+    check_csrf(request, csrf_token)
     lecture_service.create_lecture(
         require_login(request), subject_id, title, content, file
     )

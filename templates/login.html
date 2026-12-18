@@ -1,7 +1,8 @@
-<div class="auth-container">
+﻿<div class="auth-container">
     <h1>BilimHub</h1>
     <p>Вход в аккаунт</p>
     <form action="/login" method="post">
+        <input type="hidden" name="csrf_token" value="$csrf_token">
         <input type="email" name="email" placeholder="Электронная почта" required>
         <input type="password" name="password" placeholder="Пароль" required>
         <button type="submit">Войти</button>

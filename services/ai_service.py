@@ -1,9 +1,8 @@
-import json
+﻿import json
 import re
-from contextlib import closing
 from urllib.request import Request, urlopen
 from urllib.error import URLError
-from database import get_connection
+from database import db_cursor
 from repositories.ai_repository import get_learning_materials
 
 MODEL = "qwen2.5:1.5b"
@@ -56,9 +55,8 @@ def find_materials(question):
     if not words:
         return []
 
-    with closing(get_connection()) as conn:
-        with conn.cursor() as cursor:
-            materials = get_learning_materials(cursor)
+    with db_cursor() as cursor:
+        materials = get_learning_materials(cursor)
 
     results = []
     for lecture_id, title, content, subject in materials:
@@ -68,7 +66,6 @@ def find_materials(question):
         for start in range(0, len(content), 1000):
             fragment = content[start:start + 1400]
             matches = words & get_words(fragment)
-
             if matches:
                 results.append({
                     "id": lecture_id,
@@ -78,8 +75,7 @@ def find_materials(question):
                     "score": len(matches) * 3 + title_score
                 })
 
-    results.sort(key=lambda item: item["score"], reverse=True)
-    return results[:3]
+    return sorted(results, key=lambda item: item["score"], reverse=True)[:3]
 
 
 def generate_response(prompt):
@@ -87,29 +83,20 @@ def generate_response(prompt):
         "model": MODEL,
         "prompt": prompt,
         "stream": False,
-        "options": {
-            "temperature": 0,
-            "num_ctx": 4096,
-            "num_predict": 250
-        }
+        "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 250}
     }
-
     request = Request(
         OLLAMA_URL,
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST"
     )
-
     with urlopen(request, timeout=180) as response:
-        result = json.loads(response.read())
-
-    return result.get("response", "").strip()
+        return json.loads(response.read()).get("response", "").strip()
 
 
 def ask_ai(question):
     question = question.strip()
-
     if not question:
         return "Введите вопрос", []
     if len(question) > 1000:
@@ -123,7 +110,6 @@ def ask_ai(question):
         f"Источник {i}:\n{item['content']}"
         for i, item in enumerate(materials, 1)
     )
-
     prompt = (
         "Найди фрагмент учебных материалов, отвечающий на вопрос.\n"
         "Верни только точную цитату без кавычек и номеров источников.\n"
@@ -137,20 +123,13 @@ def ask_ai(question):
     try:
         answer = generate_response(prompt)
         answer = re.sub(r"\s+", " ", answer).strip().strip('"«»')
-
         if not answer or answer == NO_ANSWER:
             return NO_ANSWER, []
 
         sources = {
             item["id"]: item["title"]
-            for item in materials
-            if answer in item["content"]
+            for item in materials if answer in item["content"]
         }
-
-        if not sources:
-            return NO_ANSWER, []
-
-        return answer, list(sources.items())
-
+        return (answer, list(sources.items())) if sources else (NO_ANSWER, [])
     except (URLError, TimeoutError, ValueError):
         return "AI-помощник недоступен. Проверьте Ollama.", []

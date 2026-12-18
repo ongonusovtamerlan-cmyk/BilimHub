@@ -9,6 +9,12 @@ from utils.rendering import render_page
 router = APIRouter()
 
 
+def verify_request(request, csrf_token):
+    user_id = require_login(request)
+    check_csrf(request, csrf_token)
+    return user_id
+
+
 @router.get("/groups")
 def groups_page(request: Request):
     if "user_id" not in request.session:
@@ -18,6 +24,7 @@ def groups_page(request: Request):
     groups = service.list_groups(user_id)
     role = get_role(user_id)
     csrf = escape(get_csrf(request))
+    hidden = f'<input type="hidden" name="csrf_token" value="{csrf}">'
     form, cards = "", ""
 
     if role == "teacher":
@@ -25,41 +32,37 @@ def groups_page(request: Request):
             <section class="card form-page">
                 <h2>Создать группу</h2>
                 <form method="post" action="/groups">
-                    <input type="hidden" name="csrf_token" value="{csrf}">
-                    <input name="name" placeholder="Название группы"
-                           maxlength="100" required>
-                    <textarea name="description" placeholder="Описание"
-                              maxlength="1000"></textarea>
+                    {hidden}
+                    <input name="name" placeholder="Название группы" maxlength="100" required>
+                    <textarea name="description" placeholder="Описание" maxlength="1000"></textarea>
                     <button>Создать группу</button>
                 </form>
             </section>
         """
 
-    for group_id, name, description, owner_id, created_at in groups:
+    for group_id, name, description, owner_id, _ in groups:
         actions = ""
-        if owner_id == user_id and role == "teacher":
+        owner = owner_id == user_id
+
+        if owner and role == "teacher":
             actions = f"""
                 <form method="post" action="/groups/{group_id}/invite">
-                    <input type="hidden" name="csrf_token" value="{csrf}">
-                    <input type="email" name="email"
-                           placeholder="Почта ученика" required>
+                    {hidden}
+                    <input type="email" name="email" placeholder="Почта ученика" required>
                     <button>Пригласить ученика</button>
                 </form>
                 <h3>Заявки на вступление</h3>
             """
 
             requests = service.list_requests(user_id, group_id)
-
             for invitation_id, username in requests:
                 actions += f"""
-                    <form method="post"
-                          action="/groups/{group_id}/approve/{invitation_id}">
-                        <input type="hidden" name="csrf_token" value="{csrf}">
+                    <form method="post" action="/groups/{group_id}/approve/{invitation_id}">
+                        {hidden}
                         <p>{escape(username)}</p>
                         <button>Подтвердить заявку</button>
                     </form>
                 """
-
             if not requests:
                 actions += "<p>Новых заявок нет</p>"
 
@@ -67,16 +70,14 @@ def groups_page(request: Request):
             <article class="card">
                 <h2>{escape(name)}</h2>
                 <p>{escape(description or "")}</p>
-                <span class="role">
-                    {"Создатель" if owner_id == user_id else "Участник"}
-                </span>
-                <p><a href="/groups/{group_id}/chat" class="button">Открыть чат</a></p>{actions}
+                <span class="role">{"Создатель" if owner else "Участник"}</span>
+                <p><a href="/groups/{group_id}/chat" class="button">Открыть чат</a></p>
+                {actions}
             </article>
         """
 
     return render_page(
-        "groups.html",
-        form=form,
+        "groups.html", form=form,
         cards=cards or "<p>У вас пока нет учебных групп.</p>"
     )
 
@@ -84,23 +85,19 @@ def groups_page(request: Request):
 @router.post("/groups")
 def add_group(request: Request, name: str = Form(...),
               description: str = Form(""), csrf_token: str = Form(...)):
-    user_id = require_login(request)
-    check_csrf(request, csrf_token)
-    service.create_group(user_id, name, description)
+    service.create_group(verify_request(request, csrf_token), name, description)
     return RedirectResponse("/groups", status_code=303)
 
 
 @router.post("/groups/{group_id}/invite")
-def invite(request: Request, group_id: int,
-           email: str = Form(...), csrf_token: str = Form(...)):
-    user_id = require_login(request)
-    check_csrf(request, csrf_token)
+def invite(request: Request, group_id: int, email: str = Form(...),
+           csrf_token: str = Form(...)):
+    user_id = verify_request(request, csrf_token)
     token = service.invite_student(user_id, group_id, email)
     link = str(request.url_for("invitation_page", token=token))
 
     return render_page(
-        "invitation.html",
-        title="Приглашение создано",
+        "invitation.html", title="Приглашение создано",
         content=f"""
             <p>Передайте ссылку ученику:</p>
             <textarea readonly>{escape(link)}</textarea>
@@ -111,13 +108,10 @@ def invite(request: Request, group_id: int,
 
 @router.get("/invite/{token}")
 def invitation_page(request: Request, token: str):
-    user_id = require_login(request)
-    service.check_invitation(user_id, token)
+    service.check_invitation(require_login(request), token)
     csrf = escape(get_csrf(request))
-
     return render_page(
-        "invitation.html",
-        title="Приглашение в группу",
+        "invitation.html", title="Приглашение в группу",
         content=f"""
             <form method="post" action="/invite/{escape(token)}">
                 <input type="hidden" name="csrf_token" value="{csrf}">
@@ -129,13 +123,9 @@ def invitation_page(request: Request, token: str):
 
 @router.post("/invite/{token}")
 def join_group(request: Request, token: str, csrf_token: str = Form(...)):
-    user_id = require_login(request)
-    check_csrf(request, csrf_token)
-    service.send_request(user_id, token)
-
+    service.send_request(verify_request(request, csrf_token), token)
     return render_page(
-        "invitation.html",
-        title="Заявка отправлена",
+        "invitation.html", title="Заявка отправлена",
         content="<p>Ожидайте подтверждения преподавателя.</p>"
     )
 
@@ -143,8 +133,6 @@ def join_group(request: Request, token: str, csrf_token: str = Form(...)):
 @router.post("/groups/{group_id}/approve/{invitation_id}")
 def approve(request: Request, group_id: int, invitation_id: int,
             csrf_token: str = Form(...)):
-    user_id = require_login(request)
-    check_csrf(request, csrf_token)
+    user_id = verify_request(request, csrf_token)
     service.accept_request(user_id, group_id, invitation_id)
     return RedirectResponse("/groups", status_code=303)
-

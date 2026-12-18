@@ -10,6 +10,7 @@
             <p>Дата регистрации: $created_at</p>
         </div>
         <form action="/logout" method="post">
+    <input type="hidden" name="csrf_token" value="$csrf_token">
             <button class="danger">Выйти из аккаунта</button>
         </form>
     </section>

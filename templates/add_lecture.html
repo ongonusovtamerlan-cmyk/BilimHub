@@ -2,6 +2,7 @@
     <section class="card">
         <h1>Добавление лекции</h1>
         <form action="/add_lecture" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="$csrf_token">
             <label>Предмет</label>
             <select name="subject_id" required>
                 <option value="4">Python</option>
