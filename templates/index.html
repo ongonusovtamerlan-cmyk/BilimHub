@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BilimHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a8a;
+            padding: 22px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #bfdbfe;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #1e3a8a;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        .home-card {
+            display: block;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            text-decoration: none;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px #00000008;
+            transition: 0.2s;
+        }
+
+        .home-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px #00000015;
+        }
+
+        .home-card h2 {
+            color: #2563eb;
+            font-size: 25px;
+        }
+
+        .home-card p {
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        .coming-soon {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            main {
+                margin: 35px auto;
+            }
+
+            .home-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="/" class="logo">BilimHub</a>
+
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/lectures">Лекции</a>
+            <a href="/ai">AI-помощник</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Добро пожаловать в BilimHub!</h1>
+
+        <p class="description">
+            Образовательная платформа для учеников и учителей.
+        </p>
+
+        <a href="/lectures" class="home-card">
+            <h2>Библиотека лекций</h2>
+            <p>Все учебные материалы в одном месте.</p>
+        </a>
+
+        <a href="/ai" class="home-card">
+            <h2>AI-помощник</h2>
+            <p>Ответы на вопросы на основе лекций.</p>
+        </a>
+
+        <section class="home-card">
+            <h2>Учебные группы</h2>
+            <p>Совместное обучение и обсуждение тем.</p>
+            <span class="coming-soon">В разработке</span>
+        </section>
+
+    </main>
+
+    <footer>
+        BilimHub — образовательная платформа
+    </footer>
+
+</body>
+</html>

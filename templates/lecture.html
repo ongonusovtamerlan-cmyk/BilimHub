@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$title — BilimHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a8a;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .lecture-header, .viewer {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .subject {
+            display: inline-block;
+            padding: 9px 17px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 25px;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            overflow-wrap: anywhere;
+        }
+
+        .buttons, .teacher-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 23px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .button:hover {
+            background: #1e3a8a;
+        }
+
+        .secondary {
+            background: #64748b;
+        }
+
+        .danger {
+            background: #dc2626;
+        }
+
+        .danger:hover {
+            background: #b91c1c;
+        }
+
+        iframe {
+            width: 100%;
+            height: 850px;
+            border: none;
+        }
+
+        #content {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="/" class="logo">BilimHub</a>
+
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/lectures">Лекции</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="lecture-header">
+
+            <span class="subject">$subject</span>
+
+            <h1>$title</h1>
+
+            <p>Преподаватель: $author</p>
+
+            <div class="buttons">
+
+                $buttons
+
+                <a href="/lectures"
+                   class="button secondary">
+                    Назад к лекциям
+                </a>
+
+            </div>
+
+            <div class="teacher-actions">
+                $teacher_actions
+            </div>
+
+        </section>
+
+        <section class="viewer">
+
+            <h2>$viewer_title</h2>
+
+            $viewer
+
+        </section>
+
+    </main>
+
+    <footer>
+        BilimHub — образовательная платформа
+    </footer>
+
+</body>
+</html>

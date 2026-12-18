@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — BilimHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <h1>BilimHub</h1>
+        <p>Вход в аккаунт</p>
+
+        <form action="/login" method="post">
+
+            <input type="email" name="email"
+                   placeholder="Электронная почта" required>
+
+            <input type="password" name="password"
+                   placeholder="Пароль" required>
+
+            <button type="submit">Войти</button>
+
+        </form>
+
+        <a href="/register">Создать аккаунт</a>
+        <a href="/">На главную</a>
+    </div>
+
+</body>
+</html>

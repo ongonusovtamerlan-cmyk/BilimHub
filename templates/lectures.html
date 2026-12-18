@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека лекций — BilimHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a8a;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #bfdbfe;
+        }
+
+        .library {
+            max-width: 1300px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .library-header {
+            margin-bottom: 30px;
+        }
+
+        .library-header h1 {
+            color: #1e3a8a;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .library-header p {
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px #00000008;
+        }
+
+        input, select {
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: white;
+            color: #1e293b;
+            font-size: 15px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #93c5fd;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: #1e3a8a;
+        }
+
+        .reset {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .reset:hover {
+            background: #cbd5e1;
+        }
+
+        .lecture-actions {
+            margin: 25px 0;
+        }
+
+        .lectures-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(min(100%, 290px), 1fr)
+            );
+            gap: 22px;
+        }
+
+        .lecture-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 5px 20px #00000006;
+            transition: 0.2s;
+        }
+
+        .lecture-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px #00000012;
+        }
+
+        .lecture-card h2 {
+            margin: 0 0 18px;
+            font-size: 23px;
+            color: #1e3a8a;
+            overflow-wrap: anywhere;
+        }
+
+        .lecture-card p {
+            display: inline-block;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 0 0 25px;
+            font-size: 14px;
+        }
+
+        .lecture-card a {
+            margin-top: auto;
+            padding: 12px 20px;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+        }
+
+        .lecture-card a:hover {
+            background: #1e3a8a;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .library {
+                padding: 0 15px;
+            }
+
+            .library-header h1 {
+                font-size: 28px;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <a href="/" class="logo">BilimHub</a>
+
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/lectures">Лекции</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+
+    </header>
+
+    <main class="library">
+
+        <section class="library-header">
+
+            <h1>Библиотека лекций</h1>
+
+            <p>
+                Находите и изучайте учебные материалы
+                по своим предметам.
+            </p>
+
+        </section>
+
+        <form class="filters"
+              method="get"
+              action="/lectures">
+
+            <input type="search"
+                   name="search"
+                   value="$search"
+                   placeholder="Введите название лекции">
+
+            <select name="subject_id">
+
+                <option value="" $all_selected>
+                    Все предметы
+                </option>
+
+                <option value="4" $python_selected>
+                    Python
+                </option>
+
+                <option value="8" $database_selected>
+                    Базы данных
+                </option>
+
+            </select>
+
+            <button class="button" type="submit">
+                Найти
+            </button>
+
+            <a href="/lectures" class="button reset">
+                Сбросить
+            </a>
+
+        </form>
+
+        <div class="lecture-actions">
+            $add_button
+        </div>
+
+        <section class="lectures-grid">
+            $cards
+        </section>
+
+    </main>
+
+    <footer>
+        BilimHub — образовательная платформа
+    </footer>
+
+</body>
+</html>
