@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 5YsD8kpPJ9huP6ZXVuVl1kwIQHvHRJe38DAybApwKkX31DbaRRkW5R4dmBJFSKQ
+\restrict 1v4B5jsR2f4WkMB1NRFfBRHAfAi4eia8q44oQpCWnufMpTvUgKAbMVG6upLYGK8
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -458,7 +458,7 @@ ALTER TABLE ONLY public.users
 --
 
 ALTER TABLE ONLY public.ai_history
-    ADD CONSTRAINT ai_history_lecture_id_fkey FOREIGN KEY (lecture_id) REFERENCES public.lectures(id);
+    ADD CONSTRAINT ai_history_lecture_id_fkey FOREIGN KEY (lecture_id) REFERENCES public.lectures(id) ON DELETE SET NULL;
 
 
 --
@@ -553,5 +553,5 @@ ALTER TABLE ONLY public.messages
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 5YsD8kpPJ9huP6ZXVuVl1kwIQHvHRJe38DAybApwKkX31DbaRRkW5R4dmBJFSKQ
+\unrestrict 1v4B5jsR2f4WkMB1NRFfBRHAfAi4eia8q44oQpCWnufMpTvUgKAbMVG6upLYGK8
 
