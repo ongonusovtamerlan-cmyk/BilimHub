@@ -1,42 +1,14 @@
-from database import get_connection
+﻿from database import db_cursor
 from repositories import ai_history_repository
 
 
 def save_ai_history(user_id, question, answer, lecture_id=None):
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    try:
+    with db_cursor() as cursor:
         ai_history_repository.save_history(
-            cursor,
-            user_id,
-            question,
-            answer,
-            lecture_id
+            cursor, user_id, question, answer, lecture_id
         )
-
-        conn.commit()
-
-    except Exception:
-        conn.rollback()
-        raise
-
-    finally:
-        cursor.close()
-        conn.close()
 
 
 def get_ai_history(user_id):
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    try:
-        return ai_history_repository.get_user_history(
-            cursor,
-            user_id
-        )
-
-    finally:
-        cursor.close()
-        conn.close()
-    
+    with db_cursor() as cursor:
+        return ai_history_repository.get_user_history(cursor, user_id)

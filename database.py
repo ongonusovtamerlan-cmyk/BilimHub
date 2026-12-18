@@ -1,5 +1,6 @@
+﻿import os
 import psycopg2
-import os
+from contextlib import contextmanager, closing
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -15,11 +16,18 @@ def get_connection():
     )
 
 
+@contextmanager
+def db_cursor():
+    with closing(get_connection()) as conn:
+        with conn:
+            with conn.cursor() as cursor:
+                yield cursor
+
+
 if __name__ == "__main__":
     try:
-        conn = get_connection()
+        with db_cursor() as cursor:
+            cursor.execute("SELECT 1")
         print("PostgreSQL успешно подключён!")
-        conn.close()
     except psycopg2.Error as error:
         print("Ошибка подключения:", error)
-        

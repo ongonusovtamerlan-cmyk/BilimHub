@@ -1,24 +1,22 @@
-from contextlib import contextmanager, closing
-from io import BytesIO
+﻿from io import BytesIO
 from uuid import uuid4
 from pypdf import PdfReader
 from fastapi import HTTPException
-from database import get_connection
+from database import db_cursor
 from config import UPLOAD_DIR, ALLOWED_SUBJECTS, MAX_FILE_SIZE
 from repositories import lecture_repository, user_repository
-
-
-@contextmanager
-def db_cursor():
-    with closing(get_connection()) as conn:
-        with conn:
-            with conn.cursor() as cursor:
-                yield cursor
 
 
 def validate_subject(subject_id):
     if subject_id not in ALLOWED_SUBJECTS:
         raise HTTPException(400, "Неверный предмет")
+
+
+def validate_title(title):
+    title = title.strip()
+    if not title or len(title) > 200:
+        raise HTTPException(400, "Некорректное название лекции")
+    return title
 
 
 def require_teacher(cursor, user_id):
@@ -46,7 +44,7 @@ def list_lectures(user_id, subject_id="", search=""):
         require_user(cursor, user_id)
         rows = lecture_repository.get_lectures(cursor, subject_id, search)
         return [
-            {"id": row[0], "title": row[1], "subject": row[2]}
+            dict(zip(("id", "title", "subject"), row))
             for row in rows
         ]
 
@@ -92,7 +90,6 @@ def read_pdf(file):
             for page in reader.pages
         )
         return data, text.replace("\x00", "")
-
     except HTTPException:
         raise
     except Exception:
@@ -100,15 +97,11 @@ def read_pdf(file):
 
 
 def create_lecture(user_id, subject_id, title, content, file=None):
-    saved_file = None
-    file_path = None
+    saved_file = file_path = None
 
     try:
         validate_subject(subject_id)
-        title, content = title.strip(), content.strip()
-
-        if not title or len(title) > 200:
-            raise HTTPException(400, "Некорректное название лекции")
+        title, content = validate_title(title), content.strip()
 
         with db_cursor() as cursor:
             require_teacher(cursor, user_id)
@@ -126,7 +119,6 @@ def create_lecture(user_id, subject_id, title, content, file=None):
             lecture_repository.create_lecture(
                 cursor, subject_id, user_id, title, content, file_path
             )
-
     except Exception:
         if saved_file:
             saved_file.unlink(missing_ok=True)
@@ -137,6 +129,7 @@ def create_lecture(user_id, subject_id, title, content, file=None):
 
 
 def owned_lecture(cursor, user_id, lecture_id):
+    require_teacher(cursor, user_id)
     row = lecture_repository.get_owned_lecture(cursor, lecture_id, user_id)
     if row is None:
         raise HTTPException(403, "Доступ запрещён")
@@ -156,14 +149,10 @@ def get_owned_lecture(user_id, lecture_id):
 
 def edit_lecture(user_id, lecture_id, title, subject_id, content):
     validate_subject(subject_id)
-    title, content = title.strip(), content.strip()
-
-    if not title or len(title) > 200:
-        raise HTTPException(400, "Некорректное название лекции")
+    title, content = validate_title(title), content.strip()
 
     with db_cursor() as cursor:
         row = owned_lecture(cursor, user_id, lecture_id)
-
         if not content and not row[3]:
             raise HTTPException(400, "Введите содержание лекции")
 
